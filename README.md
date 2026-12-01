@@ -5,6 +5,8 @@
 An Android browser for manga, manhwa and webtoon sites that reads the speech bubbles aloud and
 scrolls the page smoothly along with the voice. It has a built-in ad and pop-up blocker.
 
+<p align="center">[<img src="docs/badge_obtainium.png" alt="Get it on Obtainium" height="56">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.aarul5.mangaloud%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAarul5%2Fmangaloud%22%2C%22author%22%3A%22Aarul5%22%2C%22name%22%3A%22Manga%20Loud%22%7D)&nbsp;&nbsp;<a href="https://github.com/Aarul5/mangaloud/releases/latest">Download the latest APK</a></p>
+
 <p align="center">
   <img src="docs/screenshots/reading-shout.png" alt="Reading the demo chapter: a shout is highlighted and read aloud" width="250">
   <img src="docs/screenshots/reading-game-window.png" alt="Reading a game window with a skill name in brackets" width="250">
@@ -94,15 +96,36 @@ Pick one in **Settings** (the gear icon).
 
 ## Install the app
 
-Build it:
+Manga Loud runs on Android 8.0 or newer.
+
+**With Obtainium (recommended).** [Obtainium](https://github.com/ImranR98/Obtainium) installs apps
+straight from their GitHub releases and keeps them up to date.
+
+1. Install Obtainium on your phone.
+2. Tap the badge below on your phone. It opens Obtainium with Manga Loud filled in; tap **Add**,
+   then **Install**.
+
+   [<img src="docs/badge_obtainium.png" alt="Get it on Obtainium" height="56">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.aarul5.mangaloud%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAarul5%2Fmangaloud%22%2C%22author%22%3A%22Aarul5%22%2C%22name%22%3A%22Manga%20Loud%22%7D)
+
+   Or, in Obtainium, tap **Add app** and paste `https://github.com/Aarul5/mangaloud`.
+3. Obtainium tells you when a new version is out, and updates it for you.
+
+**From the releases page.** Download `mangaloud-<version>.apk` from the
+[latest release](https://github.com/Aarul5/mangaloud/releases/latest) and open it on your phone (allow installing from your browser or
+file manager when asked). Each release also has a `.sha256` file to check the download.
+
+Every release is signed with the same key, so updates install over the last version and keep
+your settings.
+
+**Build it yourself:**
 
 ```bash
 cd android && ./gradlew assembleDebug
 ```
 
-The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`.
-
-Install it on a phone connected by USB, with USB debugging on:
+The APK lands in `android/app/build/outputs/apk/debug/app-debug.apk`. A debug build installs as
+"Manga Loud dev", next to a released copy. Install it on a phone connected by USB, with USB
+debugging on:
 
 ```bash
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
