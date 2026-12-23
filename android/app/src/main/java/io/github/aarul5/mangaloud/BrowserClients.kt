@@ -3,6 +3,8 @@ package io.github.aarul5.mangaloud
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Message
+import android.util.Log
+import android.webkit.JsPromptResult
 import android.webkit.JsResult
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -121,14 +123,42 @@ class ReaderChromeClient(private val events: BrowserEvents) : WebChromeClient() 
     override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean =
         false
 
+    // Comic sites open page dialogs ("Verify you are not a bot.") to push readers to ads. None of
+    // them is a real check, so every kind is closed without showing anything.
+
     /** Swallows alert() spam. */
     override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult): Boolean {
+        Log.d(TAG, "Blocked an alert: ${message.take(80)}")
         result.cancel()
         return true
     }
 
+    /** Answers confirm() boxes with Cancel. */
     override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult): Boolean {
+        Log.d(TAG, "Blocked a confirm: ${message.take(80)}")
         result.cancel()
         return true
+    }
+
+    /** Answers prompt() boxes with Cancel. */
+    override fun onJsPrompt(view: WebView, url: String, message: String, defaultValue: String?, result: JsPromptResult): Boolean {
+        Log.d(TAG, "Blocked a prompt: ${message.take(80)}")
+        result.cancel()
+        return true
+    }
+
+    /**
+     * A "leave this page?" box, which pages also use to show their own text. The navigation goes
+     * ahead without asking: a jump to another site is still held by the page client, and the
+     * reader's own taps (the next chapter) should never be stopped by the page.
+     */
+    override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult): Boolean {
+        Log.d(TAG, "Skipped a leave-page box: ${message.take(80)}")
+        result.confirm()
+        return true
+    }
+
+    companion object {
+        private const val TAG = "ReaderChrome"
     }
 }

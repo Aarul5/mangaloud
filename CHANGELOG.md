@@ -4,6 +4,14 @@ All notable changes to Manga Loud. Versions follow [Semantic Versioning](https:/
 
 ## Unreleased
 
+## 0.1.2
+
+### Fixed
+
+- Some sites kept showing a "Verify you are not a bot." box over the page. Every kind of page dialog
+  (alert, confirm, prompt and "leave this page?") is now closed without showing anything, and so are
+  fake "Confirm you are not a robot" boxes the page draws to look like one.
+
 ## 0.1.1
 
 ### Fixed

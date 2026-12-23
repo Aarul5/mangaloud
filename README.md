@@ -319,7 +319,9 @@ reads straight away, with no wait, and the PC is tried again every 30 seconds.
 
 - Requests to known ad and pop-up hosts are blocked. The list is a built-in one plus a public list
   downloaded on first launch (Settings > Update ad blocklist).
-- Pop-up windows and `alert()` spam are blocked.
+- Pop-up windows are blocked, and so are page dialogs (alerts, confirm and prompt boxes, "leave this
+  page?" boxes) that sites use for fake checks such as "Verify you are not a bot", including boxes
+  the page draws itself to look like a phone dialog.
 - Jumps to a different site are held. The status line shows "Blocked a jump to …". Tap it to open
   the site anyway.
 
